@@ -1,6 +1,6 @@
 {
   "name": "@tinyforge/dsh-character-presets",
-  "version": "1.10.1",
+  "version": "1.11.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -44,6 +44,7 @@
     "assets/preset-icons/zhang-liang-cross-border-ecommerce.webp",
     "assets/preset-icons/xu-xiake-web-crawler.webp",
     "assets/preset-icons/bi-sheng-dsh-plugin.webp",
+    "assets/preset-icons/liu-xiang-skill-authoring.webp",
     "assets/preset-icons/hai-lian-cross-border-ecommerce.webp",
     "assets/preset-icons/luban-desktop-core.webp",
     "assets/preset-icons/fengliao-mcp.webp",

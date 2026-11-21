@@ -202,7 +202,7 @@
   check('debug hook reports rows', debug.rows >= 3, `${debug.rows} :: ${rowDump.join(' ;; ')}`);
   // Four surfaces have rows (尉缭 card, 海莲 card, 墨子 card, the menu item); the
   // two seat buttons and the hidden copy must not add any.
-  check('debug hook lists missing presets', Array.isArray(debug.missing) && debug.missing.length === 17, debug.missing && debug.missing.length);
+  check('debug hook lists missing presets', Array.isArray(debug.missing) && debug.missing.length === 18, debug.missing && debug.missing.length);
 
   // Selecting presets re-labels the same seat button. Every pick used to strand
   // the row it had matched there, piling chips onto the composer.
@@ -238,6 +238,7 @@
     ['王贞仪 · 观象授时', '先测再断：给性能定基线，给告警定口径。'],
     ['徐霞客 · 遍历山川', '遍历采集：先看目标页面与合规边界，再写可重跑、可断点续抓的管线，逐字段留源。'],
     ['毕昇 · 活字排版', '活字排版式做 DSH 插件：先读宿主契约，再让每一行可挂载、可复验、可回滚。'],
+    ['刘向 · 叙录校书', '给每项技能写一页叙录：先定触发词与边界，再让 SKILL.md 可被发现、可复用、可被校验。'],
   ];
   const roster = document.createElement('ul');
   roster.className = 'cards';
@@ -267,7 +268,7 @@
   await frame();
   await frame();
   const decoratedRoster = ROSTER.filter(([name]) => rowsFor(name).length === 1).length;
-  check('full roster decorates all 21 presets', decoratedRoster === ROSTER.length, `${decoratedRoster}/${ROSTER.length}`);
+  check('full roster decorates all 22 presets', decoratedRoster === ROSTER.length, `${decoratedRoster}/${ROSTER.length}`);
   check('full roster reports no missing preset', window.__tfPresetBadges && window.__tfPresetBadges.missing.length === 0, JSON.stringify(window.__tfPresetBadges && window.__tfPresetBadges.missing));
 
   disposeA();

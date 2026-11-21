@@ -7,9 +7,11 @@ kind: "package-bundle"
 
 `@tinyforge/dsh-character-presets`
 
+![license](https://img.shields.io/badge/license-MIT-green) ![npm](https://img.shields.io/npm/v/@tinyforge/dsh-character-presets?label=npm) ![downloads](https://img.shields.io/npm/dm/@tinyforge/dsh-character-presets?label=downloads) ![DSH Web Plugin](https://img.shields.io/badge/DSH_Web_Plugin-yes-brightgreen) ![DSH tested up to](https://img.shields.io/badge/DSH_tested_up_to-0.2.2--rc.5-blue)
+
 [English](README.md) | 中文
 
-此可选 bundle 为 DeepSeek Harness Web profile 提供 21 个角色 preset。每个角色都有鲜明的人设风格和主要负责领域，也能正常协助处理领域外的问题。白月光系列角色由 [phoenixlucky/moon-lovers-skill](https://github.com/phoenixlucky/moon-lovers-skill) 中的角色档案改编而来。其中六位「编程大师」按桌面应用架构分工，男女各三。另有两位补上这套架构外围的元工作：网页采集高手与 DSH 插件制作高手。
+此可选 bundle 为 DeepSeek Harness Web profile 提供 22 个角色 preset。每个角色都有鲜明的人设风格和主要负责领域，也能正常协助处理领域外的问题。白月光系列角色由 [phoenixlucky/moon-lovers-skill](https://github.com/phoenixlucky/moon-lovers-skill) 中的角色档案改编而来。其中六位「编程大师」按桌面应用架构分工，男女各三。另有三位补上这套架构外围的元工作：网页采集高手、DSH 插件制作高手与技能叙录作者。
 
 ## 目录
 
@@ -62,6 +64,7 @@ pnpm dsh plugin --profile web remove @tinyforge/dsh-character-presets
 | 王贞仪 · 观象授时 | ![王贞仪](https://raw.githubusercontent.com/phoenixlucky/dsh-character-presets/main/assets/preset-icons/thumbs/wang-zhenyi-observability.webp) | `Metrics` `Trace` `Perf` | 先测再断：给性能定基线，给告警定口径。 |
 | 徐霞客 · 遍历山川 | ![徐霞客](https://raw.githubusercontent.com/phoenixlucky/dsh-character-presets/main/assets/preset-icons/thumbs/xu-xiake-web-crawler.webp) | `采集` `解析` `合规` | 遍历采集：先看目标页面与合规边界，再写可重跑、可断点续抓的管线，逐字段留源。 |
 | 毕昇 · 活字排版 | ![毕昇](https://raw.githubusercontent.com/phoenixlucky/dsh-character-presets/main/assets/preset-icons/thumbs/bi-sheng-dsh-plugin.webp) | `插件` `补丁` `验证` | 活字排版式做 DSH 插件：先读宿主契约，再让每一行可挂载、可复验、可回滚。 |
+| 刘向 · 叙录校书 | ![刘向](https://raw.githubusercontent.com/phoenixlucky/dsh-character-presets/main/assets/preset-icons/thumbs/liu-xiang-skill-authoring.webp) | `技能` `触发` `校验` | 给每项技能写一页叙录：先定触发词与边界，再让 SKILL.md 可被发现、可复用、可被校验。 |
 
 每个角色都保留独立的人设风格。上表的「领域标签」与 `client.js` 里 `PRESETS[].tags` 一致，也就是 Client 模块在预设卡片上绘制的胶囊标签；「说明」一列是 preset `description` 原文，纯文本、不含标签与标记，因此一行不会把自己的标签再说一遍。调研类角色会使用当前 Agent 可用的浏览器或研究工具。猫娘·金融助理使用 Web profile 已有的 `mcp-chrome-super` MCP 检索市场信息，并使用只读 `new-gold` 工具查询账户持仓；这些连接需在 profile 中另行配置。海莲通过 `query-canvas` MCP 读取自有经营数据，通过 `mcp-chrome-super` MCP 核实外部信息；未连接时会说明缺哪些数据，不编造数字。
 
@@ -71,7 +74,7 @@ pnpm dsh plugin --profile web remove @tinyforge/dsh-character-presets
 
 本包不挂载技能插件。要让角色能列出并加载本地技能，在宿主层挂一次 `@deepseek-ai/dsh-skill-filesystem`（用 `bundledSkillDir` 指向自己的目录）与 `@deepseek-ai/dsh-tool-skill` 即可——写在 `$DSH_HOME/profiles/<name>/cordis.patch.yml`，或用 `@tinyforge/dsh-skills-wj` 这类小 bundle——所有预设都会继承这份目录。没挂也不报错：预设照常工作，只是角色没有 `skill` 工具。
 
-角色头像均为 512 × 512 WebP，风格统一，21 个预设现在都有图标。上表用的是 `assets/preset-icons/thumbs/` 里的 96 × 96 副本，走绝对 `raw.githubusercontent.com` 地址 + 纯 Markdown 图片语法：npm 不解析 README 里的包内相对路径，而内联 `<img width>` 又会被部分 Markdown 渲染器转义成可见文字，`![]()` 在各处都能出图。preset 配置里没有图标字段，因此头像由 Client 模块从本包自己的 `/plugins/@tinyforge/dsh-character-presets/assets/preset-icons/<icon>.webp` 路由绘制；文件缺失、返回 404 或宿主没有该路由时退回同风格的首字圆章，不会出现破图。想只看标签不看头像，可在页面加载前于控制台设置 `window.__tfPresetAvatars = false`。
+角色头像均为 512 × 512 WebP，风格统一，22 个预设现在都有图标。上表用的是 `assets/preset-icons/thumbs/` 里的 96 × 96 副本，走绝对 `raw.githubusercontent.com` 地址 + 纯 Markdown 图片语法：npm 不解析 README 里的包内相对路径，而内联 `<img width>` 又会被部分 Markdown 渲染器转义成可见文字，`![]()` 在各处都能出图。preset 配置里没有图标字段，因此头像由 Client 模块从本包自己的 `/plugins/@tinyforge/dsh-character-presets/assets/preset-icons/<icon>.webp` 路由绘制；文件缺失、返回 404 或宿主没有该路由时退回同风格的首字圆章，不会出现破图。想只看标签不看头像，可在页面加载前于控制台设置 `window.__tfPresetAvatars = false`。
 
 <a id="programming-masters"></a>
 ## 编程大师分工
@@ -92,14 +95,15 @@ pnpm dsh plugin --profile web remove @tinyforge/dsh-character-presets
 <a id="crawling-and-plugin-authoring"></a>
 ## 采集与插件制作
 
-另外两位角色负责这套架构外围的元工作，而不是架构内部的某一层。
+另外三位角色负责这套架构外围的元工作，而不是架构内部的某一层。
 
 | 方向 | 角色 | 负责内容 |
 | --- | --- | --- |
 | 网页采集与结构化 | 徐霞客 | 目标与频率、页面形态探测、抓取层选择（官方 API / HTTP 客户端 / 无头浏览器）、解析与字段定位、增量调度与去重、JSONL–CSV–SQLite–Parquet 落库、robots 与条款核对、限流、抽样核验 |
 | DSH 插件制作 | 毕昇 | bundle 与 cordis 插件、`dsh.bundle.patch` 行及其必填配置、preset 与 persona 形态、`dsh.client` 模块与 `ctx.effect` 清理、`icon` / `locale` / `files` 元信息、peer 依赖边界、用 `agentPresets.list()` 验挂载、打包与发布 |
+| 技能叙录 | 刘向 | `SKILL.md` 的 frontmatter 与触发词、同类技能之间的路由边界、目录与资源布局、渐进披露、装到宿主技能目录并验载、跨宿主兼容 |
 
-两位与编程大师同一套纪律：动手前先读宿主与目标站点；挂载失败、页面被限制这类结果要如实说出来，不当作完成；发布、安装、切换 profile 等不可逆动作只给命令，由你执行。采集预设只挂载文件与搜索工具，因此若 profile 没有提供 shell 或浏览器连接、无法真的跑一次抓取，它会直接说明这一点。
+三位与编程大师同一套纪律：动手前先读宿主与目标站点；挂载失败、页面被限制这类结果要如实说出来，不当作完成；发布、安装、切换 profile 等不可逆动作只给命令，由你执行。采集预设只挂载文件与搜索工具，因此若 profile 没有提供 shell 或浏览器连接、无法真的跑一次抓取，它会直接说明这一点。
 
 <a id="implementation-notes"></a>
 ## 实现说明
@@ -118,9 +122,9 @@ pnpm dsh plugin --profile web remove @tinyforge/dsh-character-presets
 - 改名或改写描述时要同步 `PRESETS`：needle 必须仍是 `description` 的原样片段，否则那张卡片会失去徽章。`test/badge-harness.html` 在普通浏览器页面里复现卡片、触发器、下拉、重渲染与卸载路径，逐条打印 PASS/FAIL；`test/seat-repro.html` 按宿主标记重建真实的输入框座位并连续切换预设，也就是 v1.6.2 修掉的回归。
 - 本 bundle 面向 DSH 0.2.2-rc.1，接受 `@deepseek-ai/dsh-agent-preset`、`@deepseek-ai/dsh-persona` 与 `@deepseek-ai/dsh-time-context` 从 `0.2.2-rc.1` 起、`0.3.0` 之前的匹配版本，因此 0.2 内的补丁与 rc 升级无需重新发布本包。DSH runtime 进入新的次版本时，需要连同 `engines.dsh` 一起放宽这些区间。
 - 这三个 Harness 包只能声明为**可选 peer，不能声明为 dependencies**：runtime 自己已经提供它们；一旦作为依赖安装，使用 `nodeLinker: hoisted` 的 profile 会把插件自带的旧副本提升到 `node_modules/@deepseek-ai`，预设行便解析到那份副本。旧版 `@deepseek-ai/dsh-agent-preset` 声明了精确的 `@deepseek-ai/dsh-agent-preset-registry` peer，于是 DSH 的版本闸门会把每一行标记为 `incompatible-version` 并禁用，预设列表因此为空——这正是 1.6.3 在 0.2.2-rc.2 上"整个不能用"的原因。请把它们放在 `peerDependencies` 并配 `peerDependenciesMeta.optional`，让任何 profile 都不会安装自己的副本。
-- `【记忆与规范】` 这段在 21 个 persona prefix 里逐字重复，是刻意为之：preset 配置只有 `id`、`name`、`description`、`order`、`plugins`，无法引用共享片段。每个角色只有 `记什么` 一行不同。改动共用措辞时要一并同步其余 20 处——只改一半会让各角色读写记忆文件的规则不一致，比不写更糟。
+- `【记忆与规范】` 这段在 22 个 persona prefix 里逐字重复，是刻意为之：preset 配置只有 `id`、`name`、`description`、`order`、`plugins`，无法引用共享片段。每个角色只有 `记什么` 一行不同。改动共用措辞时要一并同步其余 21 处——只改一半会让各角色读写记忆文件的规则不一致，比不写更糟。
 - 此 bundle 不会安装或配置浏览器、研究或账户连接；只有在 Web profile 中配置好的工具才能使用。编程大师预设同样不安装 Rust、Node 或打包工具。
-- 头像文件位于 `assets/preset-icons/<icon>.webp`，由 Harness 的资源路由提供；这要求 `package.json` 里有 `"./assets/*": "./assets/*"` 导出、`files` 里含对应文件。`files` 故意逐个列出 21 个图标：若只写目录，仓库里的 `contact-sheet.webp`（总览图，仅供仓库）也会被打包发布。因此新增图标时还要在 `files` 里补一行。文件缺失、返回 404 或宿主没有该路由时，退回首字圆章而不是破图。该路由在 Harness 启动时解析，因此新装或改动过的副本需要重启 Harness 才会出现头像。
+- 头像文件位于 `assets/preset-icons/<icon>.webp`，由 Harness 的资源路由提供；这要求 `package.json` 里有 `"./assets/*": "./assets/*"` 导出、`files` 里含对应文件。`files` 故意逐个列出 22 个图标：若只写目录，仓库里的 `contact-sheet.webp`（总览图，仅供仓库）也会被打包发布。因此新增图标时还要在 `files` 里补一行。文件缺失、返回 404 或宿主没有该路由时，退回首字圆章而不是破图。该路由在 Harness 启动时解析，因此新装或改动过的副本需要重启 Harness 才会出现头像。
 - `locale/` 覆盖 Harness 列插件时支持的 8 种语言：`en`、`zh`、`de`、`es`、`fr`、`ja`、`pt`、`ru`。缺哪种语言，插件列表就退回显示包名；因此要保留 `locale/*.json` 导出、`files` 中的 `locale/*.json`，并让每个文件都用同一套 `meta.title` / `meta.description` 键。
 - 上表头像用的是绝对 `raw.githubusercontent.com` 地址，指向 `assets/preset-icons/thumbs/` 下的 96 × 96 副本，并且是纯 Markdown `![]()` 而非 `<img width>`：npm 不解析包内相对路径，会清洗 HTML 的渲染器又会把内联 HTML 原样转义成文字。thumbs 目录只进仓库不进包——`files` 里仍是 512 × 512 原图（既没有 thumbs 也没有 `contact-sheet.webp`）——新增角色时缩略图要与原图一起提交。地址指向 `main`，因此新提交的缩略图要推送之后才会显示。
 

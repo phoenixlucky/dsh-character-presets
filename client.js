@@ -55,6 +55,7 @@ window.__ModuleLoader__.load({
       { name: '王贞仪 · 观象授时', tags: ['Metrics', 'Trace', 'Perf'], needle: '先测再断：给性能定基线', icon: 'wang-zhenyi-observability' },
       { name: '徐霞客 · 遍历山川', tags: ['采集', '解析', '合规'], needle: '遍历采集：先看目标页面与合规边界', icon: 'xu-xiake-web-crawler' },
       { name: '毕昇 · 活字排版', tags: ['插件', '补丁', '验证'], needle: '活字排版式做 DSH 插件', icon: 'bi-sheng-dsh-plugin' },
+      { name: '刘向 · 叙录校书', tags: ['技能', '触发', '校验'], needle: '给每项技能写一页叙录', icon: 'liu-xiang-skill-authoring' },
     ];
 
     const STYLE_ID = 'tf-preset-badges-style';
