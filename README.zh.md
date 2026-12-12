@@ -7,7 +7,7 @@ kind: "package-bundle"
 
 `@tinyforge/dsh-character-presets`
 
-![license](https://img.shields.io/badge/license-MIT-green) ![npm](https://img.shields.io/npm/v/@tinyforge/dsh-character-presets?label=npm) ![downloads](https://img.shields.io/npm/dm/@tinyforge/dsh-character-presets?label=downloads) ![DSH Web Plugin](https://img.shields.io/badge/DSH_Web_Plugin-yes-brightgreen) ![DSH tested up to](https://img.shields.io/badge/DSH_tested_up_to-0.2.2--rc.5-blue)
+![license](https://img.shields.io/badge/license-MIT-green) ![npm](https://img.shields.io/npm/v/@tinyforge/dsh-character-presets?label=npm) ![downloads](https://img.shields.io/npm/dm/@tinyforge/dsh-character-presets?label=downloads) ![DSH Web Plugin](https://img.shields.io/badge/DSH_Web_Plugin-yes-brightgreen) ![DSH tested up to](https://img.shields.io/badge/DSH_tested_up_to-0.3.0--rc.1-blue)
 
 [English](README.md) | 中文
 
@@ -120,7 +120,7 @@ pnpm dsh plugin --profile web remove @tinyforge/dsh-character-presets
 - 模块只插入自己的节点，不改写、不重新挂载、不改宿主样式，也不会撑宽设置面板；重渲染时复用原行（描述元素被替换则改挂到新元素），不会叠加重复行；`ctx.effect` 卸载时取消待执行的帧、移除全部行与头像与样式，并释放全局标记。若已有其他 bundle 占用了徽章，第二份只打一条警告，保持静默。
 - 打开预设列表后可在控制台执行 `window.__tfPresetBadges` 查看 `{ package, rows, avatars, missing, disposed }`。`missing` 列出没找到卡片的预设——宿主标记变动就是这个样子，此时该行退回「名称 + 纯文本描述」，不显示任何标签。
 - 改名或改写描述时要同步 `PRESETS`：needle 必须仍是 `description` 的原样片段，否则那张卡片会失去徽章。`test/badge-harness.html` 在普通浏览器页面里复现卡片、触发器、下拉、重渲染与卸载路径，逐条打印 PASS/FAIL；`test/seat-repro.html` 按宿主标记重建真实的输入框座位并连续切换预设，也就是 v1.6.2 修掉的回归。
-- 本 bundle 面向 DSH 0.2.2-rc.1，接受 `@deepseek-ai/dsh-agent-preset`、`@deepseek-ai/dsh-persona` 与 `@deepseek-ai/dsh-time-context` 从 `0.2.2-rc.1` 起、`0.3.0` 之前的匹配版本，因此 0.2 内的补丁与 rc 升级无需重新发布本包。DSH runtime 进入新的次版本时，需要连同 `engines.dsh` 一起放宽这些区间。
+- 本 bundle 面向 DSH 0.2.2-rc.1，接受 `@deepseek-ai/dsh-agent-preset`、`@deepseek-ai/dsh-persona` 与 `@deepseek-ai/dsh-time-context` 从 `0.2.2-rc.1` 起、`0.4.0` 之前的匹配版本，因此 0.2 与 0.3 内的补丁与 rc 升级无需重新发布本包。`engines.dsh` 单独决定兼容性，且 Harness 判定区间时包含预发布版，所以 `0.3.0-rc` 按 0.3 处理；两个 cordis peer 分别接受 `~4.1.0 || ~4.2.0` 与 `~1.1.0 || ~1.2.0`。DSH runtime 进入新的次版本时，需要连同 `engines.dsh` 一起放宽这些区间。
 - 这三个 Harness 包只能声明为**可选 peer，不能声明为 dependencies**：runtime 自己已经提供它们；一旦作为依赖安装，使用 `nodeLinker: hoisted` 的 profile 会把插件自带的旧副本提升到 `node_modules/@deepseek-ai`，预设行便解析到那份副本。旧版 `@deepseek-ai/dsh-agent-preset` 声明了精确的 `@deepseek-ai/dsh-agent-preset-registry` peer，于是 DSH 的版本闸门会把每一行标记为 `incompatible-version` 并禁用，预设列表因此为空——这正是 1.6.3 在 0.2.2-rc.2 上"整个不能用"的原因。请把它们放在 `peerDependencies` 并配 `peerDependenciesMeta.optional`，让任何 profile 都不会安装自己的副本。
 - `【记忆与规范】` 这段在 22 个 persona prefix 里逐字重复，是刻意为之：preset 配置只有 `id`、`name`、`description`、`order`、`plugins`，无法引用共享片段。每个角色只有 `记什么` 一行不同。改动共用措辞时要一并同步其余 21 处——只改一半会让各角色读写记忆文件的规则不一致，比不写更糟。
 - 此 bundle 不会安装或配置浏览器、研究或账户连接；只有在 Web profile 中配置好的工具才能使用。编程大师预设同样不安装 Rust、Node 或打包工具。
