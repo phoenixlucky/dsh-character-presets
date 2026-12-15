@@ -11,6 +11,10 @@ kind: "package-bundle"
 
 English | [中文](README.zh.md)
 
+## Listing statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 This optional bundle adds 22 character presets to a DeepSeek Harness Web profile. Each preset combines a distinct character voice with a primary area of expertise, while remaining useful for other questions. The Moon Lovers characters are adapted from [phoenixlucky/moon-lovers-skill](https://github.com/phoenixlucky/moon-lovers-skill). Six "programming master" presets split the desktop-app stack between three men and three women. Three further presets cover the meta-work around that stack: a web-crawling specialist, a DSH plugin author, and a skill author.
 
 ## Contents
@@ -23,10 +27,10 @@ This optional bundle adds 22 character presets to a DeepSeek Harness Web profile
 
 ## Use this package
 
-Install the bundle into an existing Web profile:
+Install the published bundle from npm into an existing Web profile:
 
 ```sh
-pnpm dsh plugin --profile web add E:\home\dsh_character_presets
+dsh plugin --profile web add @tinyforge/dsh-character-presets@1.12.1
 ```
 
 Then open **Settings → Agent presets** and select a preset. Restart the Harness afterwards: preset rows, the `/plugins/.../assets/` avatar route, and the bundle patch are all resolved at start-up. Remove the bundle with:
